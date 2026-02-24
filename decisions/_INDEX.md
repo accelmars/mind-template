@@ -2,4 +2,4 @@
 
 | ADR | Title | Status | Date |
 |-----|-------|--------|------|
-| _(your first decision)_ | — | — | — |
+| ADR-001 | Use Mind for Knowledge Management (example — replace) | Accepted | 2026-01-01 |
