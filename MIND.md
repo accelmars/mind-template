@@ -1,3 +1,10 @@
+---
+schema_version: "1.0"
+template: mind
+profile: human
+kind: Mind
+---
+
 # MIND.md — The Protocol
 
 > Read this first. 30 seconds. Then you know how to work with this mind instance.

@@ -33,6 +33,20 @@ Your AI assistant loads only `MIND.md` + `portfolio/STATUS.md` at the start of e
 - **Hard limits**: MIND.md ≤ 80 lines, folders ≤ 20 files. Constraints prevent sprawl
 - **Archive protocol**: Completed work moves to `archive/` with a pointer left behind. Nothing is deleted, just organized
 
+## Canonical schema
+
+This template is the **canonical, versioned shape of a mind** — declared machine-readably in
+[`.mind/schema.toml`](.mind/schema.toml). It joins the template family beside guild's **org** and
+**team** templates. Two version axes:
+
+- **`schema_version`** (`1.0`) — the structure (folders, limits, the atom contract).
+- **`profile`** — the variant: **`human`** (this template) or **`guild-person`** (a human mind plus
+  guild workforce seats — role, competency, career, ratings). `human ⊂ guild-person`.
+
+Every mind instance carries both in its `MIND.md` frontmatter. The schema is the contract through
+which a mind **imports, exports, syncs, and shares** (the [portability hub](https://accelmars.com)).
+See `os/decisions/260623-mind-portability-architecture.md`.
+
 ## Web UI
 
 Visit [mind.accelmars.com](https://mind.accelmars.com) to manage your Mind instance visually — session tracking, contract generation, health monitoring, and more.

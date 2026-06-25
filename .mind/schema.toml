@@ -1,0 +1,59 @@
+# Canonical Mind schema — "the shape of a mind".
+#
+# This file makes /mind-template the CANONICAL, versioned mind template. It joins the
+# template family beside guild's org-templates and team-templates (a pickable, version-able
+# artifact). guild owns the template LIBRARY (registers this beside org/team) + the per-person
+# STORE; mind owns the COGNITIVE CONTRACT (the [atom] section below); this file is the contract
+# between them. The markdown template, the guild-person dir, and the mind_atoms store are three
+# storage projections that all round-trip through this schema.
+#
+# ADR: os/decisions/260623-mind-portability-architecture.md (§Decision 1).
+
+schema_version = "1.0"
+template = "mind"
+
+# Named, versioned profiles. Two version axes: schema_version (the shape) + profile (the variant).
+# A ⊂ B — guild-person IS a human mind plus guild workforce seats. Profiles are NAMED (not "A/B"):
+# at 10× profiles the name is the identifier (grows like the org-template catalog), never a letter.
+[[profiles]]
+name = "human"
+description = "A person's distilled knowledge. The base mind — the folders + atom contract below."
+extends = ""
+
+[[profiles]]
+name = "guild-person"
+description = "A human mind plus guild workforce seats (role · competency · career · domain · ratings · evals)."
+extends = "human"
+# The guild-specific additions a guild-person carries beyond a plain human mind (Profile B = A + these).
+# Grounded in the on-disk guild person dir; SKILL.md frontmatter is spec_version 4.0.
+adds = ["SKILL.md", "DOMAIN.md", "STACK.md", "CONTEXT.md", "COMPETENCY.md", "CAREER.md", "KNOWLEDGE.md", "knowledge/", "ratings/", "dialogues/"]
+
+# The folder shape (Profile A — shared by every profile). Mirrors MIND.md "Find".
+[folders]
+principles = "beliefs (wisdom, rarely changes)"
+decisions  = "ADRs (immutable records)"
+patterns   = "validated patterns (proven by real use)"
+harvest    = "raw learnings (intake; promote to patterns after 2+ validations)"
+portfolio  = "current state (STATUS.md)"
+sessions   = "append-only history"
+standards  = "how the mind system works (the rules)"
+archive    = "cold storage (searchable, not auto-loaded)"
+
+# Hard limits (anti-sprawl — the mind is the distillate, not a dump). Mirrors MIND.md "Hard Limits".
+[limits]
+mind_md_lines      = 80
+hot_layer_lines    = 150   # MIND.md + portfolio/STATUS.md
+folder_files       = 20
+harvest_items      = 50
+session_log_active = 30
+
+# The cognitive (atom) contract — what mind normalizes every source INTO, and what Atlas authors.
+# Owned by mind; this matches the live mind_atoms store (mind-engine src/atoms.rs + db.rs).
+[atom]
+types      = ["decision", "pattern", "harvest", "session", "dialogue"]
+visibility = ["private", "guild", "public"]   # default: private (human minds private; guild minds org-asset)
+source     = ["user", "derived", "imported"]  # default: user. derived = corpus-derived; imported = via the portability hub
+required   = ["atom_type", "title", "synthesis"]
+optional   = ["domain", "tags", "confidence", "provenance", "validity"]
+# The user-authorable subset (created by a person via Atlas "Add to your mind"). session/dialogue are system-only.
+authorable = ["decision", "pattern", "harvest"]
