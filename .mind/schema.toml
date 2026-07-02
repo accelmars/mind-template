@@ -28,6 +28,11 @@ extends = "human"
 # Grounded in the on-disk guild person dir; SKILL.md frontmatter is spec_version 4.0.
 adds = ["SKILL.md", "DOMAIN.md", "STACK.md", "CONTEXT.md", "COMPETENCY.md", "CAREER.md", "KNOWLEDGE.md", "knowledge/", "ratings/", "dialogues/"]
 
+[[profiles]]
+name = "engine"
+description = "A mind owned by an AccelMars engine identifier (e.g. forge, pact, booster) instead of a person. Same folder shape and atom contract as a human mind — the owner is an engine id, not a person id."
+extends = "human"
+
 # The folder shape (Profile A — shared by every profile). Mirrors MIND.md "Find".
 [folders]
 principles = "beliefs (wisdom, rarely changes)"
