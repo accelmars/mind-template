@@ -12,3 +12,8 @@ Thumbs.db
 # Local overrides (keep your local config out of the repo)
 .env
 .env.local
+
+# Agent / indexing tool artifacts (these are caches — never commit them)
+.codegraph/
+.aider*
+.claude/settings.local.json

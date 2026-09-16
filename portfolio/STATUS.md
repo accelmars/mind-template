@@ -1,23 +1,7 @@
-# STATUS.md — Current State
+# Project Status
 
-> Hot layer file. Updated every session. Budget: ~70 lines (with MIND.md = 150 total).
+> Where the project stands overall. `NOW.md` is what you are doing right now;
+> this file is the broader picture. Update it when something material changes,
+> not every session.
 
-## Now
-
-_What are you working on right now? Update this every session._
-
-**Current focus:** Getting started with Mind
-
-## Projects
-
-| Project | Status | Next Action |
-|---------|--------|-------------|
-| _(add your first project)_ | — | — |
-
-## Inbox
-
-_Quick capture. Process weekly: move to harvest/, decisions/, or delete._
-
----
-
-_Last updated: (your first session date)_
+_(Nothing established yet. Add areas of your project as they take shape.)_
