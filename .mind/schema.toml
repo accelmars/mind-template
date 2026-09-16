@@ -1,13 +1,12 @@
 # Canonical Mind schema — "the shape of a mind".
 #
-# This file makes /mind-template the CANONICAL, versioned mind template. It joins the
-# template family beside guild's org-templates and team-templates (a pickable, version-able
-# artifact). guild owns the template LIBRARY (registers this beside org/team) + the per-person
-# STORE; mind owns the COGNITIVE CONTRACT (the [atom] section below); this file is the contract
-# between them. The markdown template, the guild-person dir, and the mind_atoms store are three
-# storage projections that all round-trip through this schema.
+# This file makes mind-template the CANONICAL, versioned shape of a mind: the folder layout, the
+# hard limits, and the knowledge-atom contract, declared machine-readably rather than living only
+# as a convention in MIND.md.
 #
-# ADR: os/decisions/260623-mind-portability-architecture.md (§Decision 1).
+# Two version axes: schema_version (the structure) and profile (the variant). A markdown mind
+# directory and a database-backed atom store are two storage projections that both round-trip
+# through this schema, which is what makes a mind portable between tools.
 
 schema_version = "1.0"
 template = "mind"
@@ -22,10 +21,8 @@ extends = ""
 
 [[profiles]]
 name = "guild-person"
-description = "A human mind plus guild workforce seats (role · competency · career · domain · ratings · evals)."
+description = "A human mind plus workforce seats (role · competency · career · domain · ratings · evals). Used by AccelMars internally; listed so the profile axis is documented, not because this template ships it."
 extends = "human"
-# The guild-specific additions a guild-person carries beyond a plain human mind (Profile B = A + these).
-# Grounded in the on-disk guild person dir; SKILL.md frontmatter is spec_version 4.0.
 adds = ["SKILL.md", "DOMAIN.md", "STACK.md", "CONTEXT.md", "COMPETENCY.md", "CAREER.md", "KNOWLEDGE.md", "knowledge/", "ratings/", "dialogues/"]
 
 [[profiles]]
@@ -52,13 +49,13 @@ folder_files       = 20
 harvest_items      = 50
 session_log_active = 30
 
-# The cognitive (atom) contract — what mind normalizes every source INTO, and what Atlas authors.
-# Owned by mind; this matches the live mind_atoms store (mind-engine src/atoms.rs + db.rs).
+# The cognitive (atom) contract — the normalized shape every source is turned INTO, so that a mind
+# can be imported, exported and merged rather than only read by a human.
 [atom]
 types      = ["decision", "pattern", "harvest", "session", "dialogue"]
 visibility = ["private", "guild", "public"]   # default: private (human minds private; guild minds org-asset)
 source     = ["user", "derived", "imported"]  # default: user. derived = corpus-derived; imported = via the portability hub
 required   = ["atom_type", "title", "synthesis"]
 optional   = ["domain", "tags", "confidence", "provenance", "validity"]
-# The user-authorable subset (created by a person via Atlas "Add to your mind"). session/dialogue are system-only.
+# The user-authorable subset. session/dialogue are written by tooling, not by hand.
 authorable = ["decision", "pattern", "harvest"]

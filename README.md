@@ -1,61 +1,86 @@
-# Mind — Knowledge OS for AI-Era Work
+# Mind — a knowledge repository your AI assistant can actually use
 
-This is a **Mind instance** — a structured knowledge repository that works with AI assistants (Claude, Gemini, ChatGPT) to give your work persistent memory, methodology, and lifecycle management.
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Use this template](https://img.shields.io/badge/use%20this-template-brightgreen)](https://github.com/accelmars/mind-template/generate)
 
-## Quick Start
+A **Mind** is a plain-Markdown repository laid out so that an AI assistant — Claude, Gemini,
+ChatGPT, or a coding agent — can orient itself in about 150 lines and then pull only what it needs.
+No database, no service, no runtime. Just files and a protocol.
 
-1. **Read `MIND.md`** — the protocol (30 seconds)
-2. **Edit the WHO/WHAT/NOW** fields in MIND.md to make it yours
-3. **Start working** — your AI assistant reads MIND.md and knows how to help
+Click **Use this template** to make one.
 
-## How It Works
+## The problem it solves
 
-Mind turns your knowledge into a structured system:
+Assistants forget between sessions, so you re-explain. The obvious fix — a big `CONTEXT.md` — fails
+the other way: it grows until it eats the context window and the assistant stops reading it
+carefully. Dumping the whole repo into the prompt is the same failure with more tokens.
+
+Mind splits the difference with **tiers and hard limits**. A fixed, tiny hot layer is always
+loaded. Everything else is pulled on demand. The limits are the point: they are what stop the hot
+layer from growing back.
+
+## Quick start
+
+1. **Use this template** → clone your new repository.
+2. **Read [`MIND.md`](MIND.md)** — the whole protocol, about 30 seconds.
+3. **Fill in the WHO / WHAT / NOW fields** at the top of `MIND.md`.
+4. **Start working.** Point your assistant at `MIND.md` and it knows the structure.
+
+Delete the two example files (`decisions/ADR-001-*`, `harvest/RAW-001-*`) once you have your own.
+
+## The layout
 
 ```
-MIND.md              → The protocol (read this first)
-principles/          → What you believe (wisdom, rarely changes)
-decisions/           → What you decided (immutable records)
-patterns/            → What works (validated by real use)
-harvest/             → Raw learnings (intake, pending validation)
-portfolio/           → Current state (what you're doing now)
-sessions/            → What happened (append-only history)
-standards/           → How this system works (the rules)
-archive/             → Cold storage (searchable, not auto-loaded)
+MIND.md              → the protocol (read this first)
+principles/          → what you believe (rarely changes)
+decisions/           → what you decided (ADRs, append-only)
+patterns/            → what works (validated by 2+ real uses)
+harvest/             → raw learnings (intake, not yet validated)
+portfolio/           → current state (STATUS.md)
+sessions/            → what happened (append-only log)
+standards/           → how this system works (the rules)
+archive/             → cold storage (searchable, never auto-loaded)
 ```
 
-Your AI assistant loads only `MIND.md` + `portfolio/STATUS.md` at the start of each session (~150 lines). Everything else is pulled on demand. This means your knowledge grows without slowing down your AI.
+## The three ideas
 
-## Key Concepts
+**Hot / warm / cold.** `MIND.md` + `portfolio/STATUS.md` are the hot layer — always loaded, 150
+lines total. Folder indexes are warm, pulled when you work in that folder. `archive/` is cold and
+never auto-loaded. See [`standards/CONTEXT-LOADING.md`](standards/CONTEXT-LOADING.md).
 
-- **Hot/Warm/Cold tiers**: Not everything needs to be loaded. See `standards/CONTEXT-LOADING.md`
-- **Harvest → Pattern pipeline**: Raw learnings enter `harvest/`. After 2+ validations, they graduate to `patterns/`
-- **Hard limits**: MIND.md ≤ 80 lines, folders ≤ 20 files. Constraints prevent sprawl
-- **Archive protocol**: Completed work moves to `archive/` with a pointer left behind. Nothing is deleted, just organized
+**Harvest → pattern.** A new learning lands in `harvest/` as a hypothesis. It graduates to
+`patterns/` only after it has held up in two real uses. This is the filter that keeps `patterns/`
+worth trusting.
 
-## Canonical schema
+**Hard limits.** `MIND.md` ≤ 80 lines. Any folder ≤ 20 files. Harvest queue ≤ 50 items. When you
+hit a limit you must promote, merge, archive or discard — which is the review you would otherwise
+never do. See [`standards/OFFLOAD-TRIGGERS.md`](standards/OFFLOAD-TRIGGERS.md).
 
-This template is the **canonical, versioned shape of a mind** — declared machine-readably in
-[`.mind/schema.toml`](.mind/schema.toml). It joins the template family beside guild's **org** and
-**team** templates. Two version axes:
+## The schema
 
-- **`schema_version`** (`1.0`) — the structure (folders, limits, the atom contract).
-- **`profile`** — the variant: **`human`** (this template) or **`guild-person`** (a human mind plus
-  guild workforce seats — role, competency, career, ratings). `human ⊂ guild-person`.
+[`.mind/schema.toml`](.mind/schema.toml) declares the shape of a mind machine-readably — folders,
+limits, and the knowledge-atom contract — so a mind can be validated and moved between tools
+rather than being a convention that only lives in your head. Two version axes:
 
-Every mind instance carries both in its `MIND.md` frontmatter. The schema is the contract through
-which a mind **imports, exports, syncs, and shares** (the [portability hub](https://accelmars.com)).
-See `os/decisions/260623-mind-portability-architecture.md`.
+- **`schema_version`** (`1.0`) — the structure.
+- **`profile`** — the variant. `human` is this template. Other profiles extend it.
 
-## Web UI
+Both are declared in `MIND.md`'s frontmatter.
 
-Visit [mind.accelmars.com](https://mind.accelmars.com) to manage your Mind instance visually — session tracking, contract generation, health monitoring, and more.
+## Scope
 
-## Learn More
+This is a **template and a convention**, not a product. There is no hosted UI, no sync service, and
+no tooling you are required to install — it is your repository, in your git history, readable
+without us. AccelMars runs software against this layout internally; that software is not public and
+is not needed to use this template.
 
-- [AccelMars](https://accelmars.com) — the company behind Mind
-- [Documentation](https://mind.accelmars.com/docs) — full guides and tutorials
+Contributions and issues are welcome; see
+[SUPPORT.md](https://github.com/accelmars/.github/blob/main/SUPPORT.md) for what to expect.
+
+## License
+
+Apache 2.0 — see [LICENSE](LICENSE). Copyright 2026 AccelMars Co., Ltd.
 
 ---
 
-_AccelMars Co., Ltd. — Knowledge OS for AI-era work._
+_From [AccelMars](https://accelmars.com) — Rust-native infrastructure for AI-era work._

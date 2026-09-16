@@ -67,10 +67,10 @@ kind: Mind
 
 ## For Humans
 
-1. Open Web UI dashboard for visual overview
-2. Use AI CLI for deep work sessions
-3. Review `harvest/` weekly — promote or discard
-4. Check `portfolio/STATUS.md` for current state
+1. Check `portfolio/STATUS.md` — that is current state
+2. Use your AI CLI or assistant for deep work sessions
+3. Review `harvest/` weekly — promote, merge, or discard
+4. When a limit above is hit, do the review it is asking for
 
 ---
 
